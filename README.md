@@ -50,3 +50,7 @@ Your settings stay in your browser. Alerts go through ntfy and contain a link to
 ## Also here
 
 `page-alarm.user.js` is the original Tampermonkey script, for anyone who prefers a single file.
+
+## Credits
+
+Designed and directed by Safi Nabwani. Code written with [Claude](https://claude.ai), Anthropic's AI assistant.
