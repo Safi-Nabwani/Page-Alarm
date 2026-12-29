@@ -1,0 +1,10 @@
+{
+  "name": "page-alarm",
+  "private": true,
+  "scripts": {
+    "test": "node test/page-alarm.test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
