@@ -1,6 +1,8 @@
 # Page Alarm
 
-A Tampermonkey script that watches a Poll Everywhere page and alerts your phone through [ntfy](https://ntfy.sh) when a question opens. It only sends alerts; it never answers a poll.
+A Chromium extension that opens your Poll Everywhere page during lectures and alerts your phone when a quiz opens. It only sends alerts; it never answers a quiz.
+
+![Simulated demo: the quiz page opens minimized, then a quiz triggers a phone alert and a pop-up](docs/demo.gif)
 
 ## Why
 
@@ -8,44 +10,43 @@ As a self-learner, I'd rather learn on my own through recordings, books and arti
 
 So I wrote a small browser script that watches the quiz page and notifies my phone. That helped, but I still had to open the tab myself and make sure it stayed on, or I'd miss the quiz.
 
-The next step is a Chromium extension that opens the page and watches it for me.
+The extension fixes that: it opens the page and watches it for me.
 
 ## How it works
 
 ```
-Poll page in a browser tab
-        |  waiting screen gone, or a new question
-        v
-ntfy -> phone alert -> tap to open the poll
+Lecture starts -> quiz page opens, minimized
+Quiz opens     -> phone alert + chime + window pops up
+Lecture ends   -> window closes, unless you're using it
 ```
 
-- **New questions:** alerts once per question and ignores live counters.
-- **Lost connection:** retries undelivered alerts for up to 10 minutes.
-- **Watcher stopped:** during lecture hours, a delayed ntfy alert is postponed every 3 minutes. If the laptop sleeps or the tab closes, that alert reaches you within about 8 minutes.
-- **Stale page:** refreshes the waiting screen every 10 minutes.
+- **Closed by accident?** The window reopens itself.
+- **No internet?** Alerts are kept and retried for 10 minutes.
+- **Laptop died?** ntfy sends a "Quiz Watcher Stopped" alert after about 8 minutes of silence.
 
 ## Install
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/) and add `page-alarm.user.js` as a new script.
-2. Set your own hours in `LECTURES`, near the top of the script.
-3. Open the poll page and subscribe to the topic it shows you in the ntfy app.
-4. In the Tampermonkey menu, choose **Send a test alert**.
+1. Clone this repo.
+2. Open your browser's extensions page, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder.
+3. Click the Page Alarm icon and add your quiz page and watch hours.
+4. Subscribe to the topic it shows in the [ntfy](https://ntfy.sh) app.
+5. Click **Test Everything**.
 
-Keep the poll tab open and the computer awake during the lecture.
+Keep the browser open and the laptop awake during lectures.
 
 ## Privacy
 
-The ntfy topic is random and stored in Tampermonkey, not in this code. Anyone who knows a topic can read and send its alerts, so treat it like a password. Alerts contain a link to the poll page, but no question text.
+Your settings stay in your browser. Alerts go through ntfy and contain a link to the quiz page, but no question text. Anyone who knows your topic can read its alerts, so treat it like a password.
 
 ## Limits
 
-- Tested on a simulated poll page, not yet on a live question.
-- Recognizes the English version of the waiting screen only.
+- Tested on a simulated quiz page, not yet on a live quiz.
+- Recognizes the English waiting screen only.
 
 ## Tests
 
-```
-npm install
-npx playwright install chromium
-npm test
-```
+`npm install`, `npx playwright install chromium`, then `npm test`. They run the extension in a real Chromium against a fake quiz page and a fake ntfy server.
+
+## Also here
+
+`page-alarm.user.js` is the original Tampermonkey script, for anyone who prefers a single file.
