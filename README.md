@@ -4,14 +4,11 @@ A Tampermonkey script that watches a Poll Everywhere page and alerts your phone 
 
 ## Why
 
-I learn best by studying on my own rather than in lectures. Then one of my courses added pop quizzes that open at arbitrary times, with no alert when they do.
+As a self-learner, I'd rather learn on my own through recordings, books and articles than go to live lectures. Then one of my courses added pop quizzes that open at arbitrary times, with no alert when they do.
 
-So I wrote a small browser script that watches the quiz page and notifies my phone. It worked, but it moved the problem: now I had to remember to open the tab and make sure it stayed alive. An alarm you have to keep checking isn't much of an alarm.
+So I wrote a small browser script that watches the quiz page and notifies my phone. That helped, but I still had to open the tab myself and make sure it stayed on, or I'd miss the quiz.
 
-That shaped the project in two steps:
-
-1. **Now:** the script watches itself too, and warns my phone if it stops working.
-2. **Next:** a Chromium extension that opens the page on schedule, so there is no tab to remember.
+The next step is a Chromium extension that opens the page and watches it for me.
 
 ## How it works
 
