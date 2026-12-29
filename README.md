@@ -1,3 +1,5 @@
+<img src="docs/icon.svg" width="72" alt="">
+
 # Page Alarm
 
 A Chromium extension that opens your Poll Everywhere page during lectures and alerts your phone when a quiz opens. It only sends alerts; it never answers a quiz.

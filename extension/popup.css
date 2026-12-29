@@ -1,17 +1,31 @@
-:root { color-scheme: dark; --bg:#111214; --line:#34363b; --field:#1b1d20; --text:#ececee; --soft:#a3a6ad; --red:#e5484d; }
+:root { color-scheme: dark; --bg:#0c0a13; --card:#15131f; --up:#1d1a2a; --line:#322c46; --text:#f3f1fa; --soft:#aaa4bf; --violet:#a78bfa; --deep:#6b4ee6; --alert:#ff7566; --live:#3fd0b0; }
+html { background: #0c0a13; }
 * { box-sizing: border-box; }
-body { width: 340px; margin: 0; padding: 16px; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
-h1 { font-size: 17px; margin: 0; } h2, section > label { display: block; font-size: 13px; font-weight: 600; margin: 0 0 6px; }
-p { margin: 0; } header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-#status, .hint { color: var(--soft); font-size: 12.5px; } section { margin-top: 16px; }
-input[type=text], select { width: 100%; height: 34px; padding: 0 9px; background: var(--field); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
-button { height: 34px; padding: 0 12px; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: inherit; cursor: pointer; white-space: nowrap; }
-button:hover { background: var(--field); } button:disabled { color: var(--soft); cursor: default; }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
-.main { width: 100%; margin: 16px 0 6px; background: #b4232a; border-color: #b4232a; font-weight: 600; } .main:hover { background: #c92f36; } .main:disabled { background: var(--field); border-color: var(--line); }
-.line { display: flex; gap: 6px; } .row { display: grid; grid-template-columns: 1fr 72px 72px 34px; gap: 5px; margin-bottom: 6px; } .row input, .row select { padding: 0 5px; } .row input { text-align: center; } .row button { padding: 0; }
-.error { color: #ff8b8e; font-size: 12.5px; } .error:not(:empty) { margin: 4px 0; }
-.switch input { position: absolute; opacity: 0; } .switch span { display: block; width: 42px; height: 24px; border-radius: 12px; background: #4a4d54; position: relative; cursor: pointer; }
-.switch span::after { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: left .15s; }
-.switch input:checked + span { background: #b4232a; } .switch input:checked + span::after { left: 21px; } .switch input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .switch span::after { transition: none; } }
+body { width: 360px; margin: 0; padding: 14px; color: var(--text); font: 14px/1.45 system-ui, sans-serif;
+  background: radial-gradient(320px 200px at 10% -40px, #4b2f9c90, transparent 75%), radial-gradient(300px 170px at 100% -60px, #7a2f7a50, transparent 75%), var(--bg); }
+p { margin: 0; } h1 { font-size: 18px; margin: 0; }
+h2, section > label { display: block; font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+header { display: flex; align-items: center; gap: 12px; } header img { display: block; } .switch { margin-left: auto; }
+.card { margin-top: 10px; padding: 11px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; }
+.head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 6px; } .head h2 { margin: 0; }
+
+#card { --tone: var(--violet); display: flex; gap: 13px; align-items: center; margin-top: 13px; padding: 13px 14px; border-color: color-mix(in srgb, var(--tone) 45%, transparent); background: linear-gradient(120deg, color-mix(in srgb, var(--tone) 17%, var(--card)), var(--card)); }
+#card.off { --tone: #857f9b; } #card.live { --tone: var(--live); } #card.alert { --tone: var(--alert); }
+#card i { flex: none; width: 12px; height: 12px; margin: 0 3px; border-radius: 50%; background: var(--tone); box-shadow: 0 0 0 5px color-mix(in srgb, var(--tone) 22%, transparent), 0 0 18px var(--tone); }
+#card.off i { box-shadow: none; } #card.live i, #card.alert i { animation: ring 1.8s ease-out infinite; }
+@keyframes ring { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 60%, transparent); } to { box-shadow: 0 0 0 11px transparent; } }
+#status b { display: block; font-size: 16px; line-height: 1.3; } #status span { color: var(--soft); font-size: 13px; }
+
+.hint { color: var(--soft); font-size: 12.5px; } .line + .error + .hint { margin-top: 6px; }
+input[type=text], select { width: 100%; height: 34px; padding: 0 9px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+input[type=text]:hover, select:hover, button:hover { border-color: var(--violet); }
+button { height: 34px; padding: 0 12px; background: var(--up); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font: inherit; cursor: pointer; white-space: nowrap; }
+button:disabled { color: var(--soft); cursor: default; } .small { height: 28px; padding: 0 10px; font-size: 13px; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; }
+.main { width: 100%; height: 40px; margin: 12px 0 6px; background: linear-gradient(#8a6cf5, var(--deep)); border-color: #9a80fa; border-radius: 11px; font-weight: 600; } .main:hover { filter: brightness(1.1); } .main:disabled { background: var(--up); border-color: var(--line); filter: none; }
+.line { display: flex; gap: 6px; } .row { display: grid; grid-template-columns: 1fr 70px 70px 34px; gap: 5px; margin-bottom: 6px; } .row:last-child { margin-bottom: 0; } .row input, .row select { padding: 0 5px; } .row input { text-align: center; } .row button { padding: 0; }
+.error { color: #ff9d92; font-size: 12.5px; } .error:not(:empty) { margin: 4px 0; }
+.switch input { position: absolute; opacity: 0; } .switch span { display: block; width: 44px; height: 25px; border-radius: 13px; background: #55506b; position: relative; cursor: pointer; }
+.switch span::after { content: ''; position: absolute; width: 19px; height: 19px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: left .15s; }
+.switch input:checked + span { background: var(--deep); } .switch input:checked + span::after { left: 22px; } .switch input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .switch span::after { transition: none; } #card i { animation: none !important; } }

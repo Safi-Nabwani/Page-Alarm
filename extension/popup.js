@@ -20,14 +20,33 @@ async function save(changes) {
   await load();
   showStatus();
 }
+// How long until a lecture that starts on this weekday, in words
+function away({ day, start }, now) {
+  const [h, m] = start.split(':').map(Number), at = new Date(now);
+  at.setHours(h, m, 0, 0);
+  at.setDate(at.getDate() + (day - now.getDay() + 7) % 7);
+  if (at <= now) at.setDate(at.getDate() + 7);
+  const minutes = Math.ceil((at - now) / 60000);
+  const [n, unit] = minutes < 60 ? [minutes, 'minute'] : minutes < 1440 ? [Math.round(minutes / 60), 'hour'] : [Math.round(minutes / 1440), 'day'];
+  return `in ${n} ${unit}${n === 1 ? '' : 's'}`;
+}
+function describe() {
+  const now = new Date(), next = nextLecture(settings.lectures, now), { watch } = state;
+  if (!settings.enabled) return ['off', 'Off', 'Turn it on to watch your lectures.'];
+  if (!settings.url) return ['', 'Add your quiz page', 'Then it knows what to watch.'];
+  if (!next) return ['', 'Add your watch hours', 'Then it knows when to watch.'];
+  if (state.lecture !== null && !state.closing) {
+    if (watch.problem) return ['alert', 'Error - Check The Poll', 'The quiz page is not loading properly.'];
+    if (watch.question !== null) return ['alert', watch.kind === 'question' ? 'Quiz Open' : 'Quiz Probably Open', 'Go answer it!'];
+    return watch.armed ? ['live', 'Watching now', 'Your phone rings when a quiz opens.'] : ['live', 'Opening the quiz page...', 'This takes a few seconds.'];
+  }
+  return ['', 'Ready', `Next: ${DAYS[next.day]} ${next.start}, ${away(next, now)}`];
+}
 function showStatus() {
-  const next = nextLecture(settings.lectures, new Date());
-  const watching = state.lecture !== null && !state.closing;
-  $('status').textContent = !settings.enabled ? 'Off'
-    : !settings.url ? 'Add your quiz page to start'
-    : !next ? 'Add your watch hours to start'
-    : watching ? (state.watch.problem ? 'Error - Check The Poll' : state.watch.armed ? 'Watching now' : 'Opening the quiz page...')
-    : `Next: ${DAYS[next.day]} ${next.start}`;
+  const [tone, title, detail] = describe(), [b, span] = $('status').children;
+  $('card').className = 'card ' + tone;
+  if (b.textContent !== title) b.textContent = title;
+  if (span.textContent !== detail) span.textContent = detail;
 }
 function drawLectures(rows) {
   $('lectures').replaceChildren(...rows.map((l, i) => {
@@ -72,6 +91,11 @@ $('url').value = settings.url;
 $('topic').value = settings.topic;
 drawLectures(settings.lectures);
 showStatus();
+// Keep the status fresh while the popup stays open. Only the state, so typing is never undone
+setInterval(async () => {
+  const fresh = await chrome.runtime.sendMessage({ type: 'get' }).catch(() => null);
+  if (fresh) { state = fresh.state; showStatus(); }
+}, 2000);
 
 $('enabled').onchange = e => save({ enabled: e.target.checked });
 $('url').oninput = e => { const url = pollUrl(e.target.value); if (url) keep({ url }); };

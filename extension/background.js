@@ -138,7 +138,7 @@ async function handleReading(settings, state, reading) {
 async function showBadge(state) {
   const on = state.lecture !== null && !state.closing;
   const bad = on && state.watch.problem;
-  await chrome.action.setBadgeBackgroundColor({ color: bad ? '#c62828' : '#2e7d32' });
+  await chrome.action.setBadgeBackgroundColor({ color: bad ? '#d9382c' : '#6b4ee6' });
   await chrome.action.setBadgeText({ text: bad ? '!' : on ? 'ON' : '' });
 }
 

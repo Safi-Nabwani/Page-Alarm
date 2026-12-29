@@ -4,21 +4,20 @@
 <title>Page Alarm</title>
 <link rel="stylesheet" href="popup.css">
 <header>
-  <div><h1>Page Alarm</h1><p id="status" aria-live="polite"></p></div>
+  <img src="icons/128.png" alt="" width="42" height="42">
+  <h1>Page Alarm</h1>
   <label class="switch"><input type="checkbox" id="enabled" role="switch" aria-label="Alarm on"><span></span></label>
 </header>
-<section>
+<div id="card" class="card"><i aria-hidden="true"></i><p id="status" aria-live="polite"><b></b><span></span></p></div>
+<section class="card">
   <label for="url">Quiz page</label>
   <input id="url" type="text" placeholder="pe.app/lecturer" spellcheck="false" aria-describedby="url-error">
   <p class="error" id="url-error" aria-live="polite"></p>
-</section>
-<section>
-  <h2>Watch hours</h2>
+  <div class="head"><h2>Watch hours</h2><button id="add" type="button" class="small">Add Hours</button></div>
   <div id="lectures"></div>
   <p class="error" id="lectures-error" aria-live="polite"></p>
-  <button id="add" type="button">Add Hours</button>
 </section>
-<section>
+<section class="card">
   <label for="topic">ntfy topic</label>
   <div class="line"><input id="topic" type="text" spellcheck="false" aria-describedby="topic-error topic-hint"><button id="copy" type="button">Copy</button></div>
   <p class="error" id="topic-error" aria-live="polite"></p>

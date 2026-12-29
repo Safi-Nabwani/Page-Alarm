@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Page Alarm",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Opens your poll page during lectures and alerts your phone when a quiz opens.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "alarms", "offscreen", "power", "idle"],
