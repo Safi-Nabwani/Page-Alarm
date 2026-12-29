@@ -6,6 +6,12 @@ let settings, state;
 async function load() {
   ({ settings, state } = await chrome.runtime.sendMessage({ type: 'get' }));
 }
+// Stores every valid keystroke. A popup can close at any moment, and a field
+// still being edited then never fires "change".
+function keep(changes) {
+  Object.assign(settings, changes);
+  chrome.storage.local.set({ settings });
+}
 async function save(changes) {
   Object.assign(settings, changes);
   await chrome.storage.local.set({ settings });
@@ -36,6 +42,10 @@ function drawLectures(rows) {
     const start = time(l.start, 'From'), end = time(l.end, 'Until');
     const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '×', ariaLabel: 'Remove' });
     row.append(day, start, end, remove);
+    row.oninput = () => {
+      const rows = readRows().map(l => ({ ...l, start: parseTime(l.start), end: parseTime(l.end) }));
+      if (rows.every(l => l.start && l.end && validLecture(l))) keep({ lectures: rows });
+    };
     row.onchange = e => {
       if (e.target !== day) e.target.value = parseTime(e.target.value) ?? e.target.value;
       saveLectures();
@@ -64,11 +74,13 @@ drawLectures(settings.lectures);
 showStatus();
 
 $('enabled').onchange = e => save({ enabled: e.target.checked });
+$('url').oninput = e => { const url = pollUrl(e.target.value); if (url) keep({ url }); };
 $('url').onchange = e => {
   const url = pollUrl(e.target.value);
   $('url-error').textContent = url ? '' : 'Not saved: use a link like pe.app/lecturer';
   if (url) { e.target.value = url; save({ url }); }
 };
+$('topic').oninput = e => { const topic = e.target.value.trim(); if (validTopic(topic)) keep({ topic }); };
 $('topic').onchange = e => {
   const topic = e.target.value.trim(), good = validTopic(topic);
   $('topic-error').textContent = good ? '' : 'Not saved: use 1 to 64 letters, digits, - or _';

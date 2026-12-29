@@ -82,6 +82,18 @@ test('extension', { timeout: 240_000 }, async t => {
     await eventually(async () => { const s = await settings(); return s.url === 'https://pe.app/lecturer' && s.topic === TOPIC; }, 'saved');
   });
 
+  await t.test('an edit is saved before leaving the field', async () => {
+    // A closing popup never fires "change", so saving must not depend on it
+    await popup.fill('#topic', 'edited-topic');
+    await eventually(async () => (await settings()).topic === 'edited-topic', 'edit saved');
+    await popup.fill('#topic', 'not a topic');
+    await sleep(300);
+    assert.equal((await settings()).topic, 'edited-topic');
+    await popup.fill('#topic', TOPIC);
+    await popup.press('#topic', 'Tab');
+    await eventually(async () => (await settings()).topic === TOPIC, 'topic restored');
+  });
+
   await t.test('watch hours use 24-hour time', async () => {
     await popup.click('#add');
     const [start, end] = [popup.locator('.row input').nth(0), popup.locator('.row input').nth(1)];
