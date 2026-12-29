@@ -1,10 +1,11 @@
 {
   "name": "page-alarm",
   "private": true,
+  "license": "MIT",
   "scripts": {
-    "test": "node test/page-alarm.test.js"
+    "test": "node --test test/core.test.mjs test/extension.test.mjs && node test/userscript.test.js"
   },
   "devDependencies": {
-    "playwright": "^1.63.0"
+    "playwright": "1.63.0"
   }
 }
