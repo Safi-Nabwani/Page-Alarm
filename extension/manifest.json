@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Page Alarm",
+  "version": "1.0.0",
+  "description": "Opens your poll page during lectures and alerts your phone when a quiz opens.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "offscreen", "power", "idle"],
+  "host_permissions": ["https://pe.app/*", "https://pollev.com/*", "https://www.pollev.com/*", "https://ntfy.sh/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://pe.app/*", "https://pollev.com/*", "https://www.pollev.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Page Alarm" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
