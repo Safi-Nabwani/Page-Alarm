@@ -2,6 +2,17 @@
 
 A Tampermonkey script that watches a Poll Everywhere page and alerts your phone through [ntfy](https://ntfy.sh) when a question opens. It only sends alerts; it never answers a poll.
 
+## Why
+
+I learn best by studying on my own rather than in lectures. Then one of my courses added pop quizzes that open at arbitrary times, with no alert when they do.
+
+So I wrote a small browser script that watches the quiz page and notifies my phone. It worked, but it moved the problem: now I had to remember to open the tab and make sure it stayed alive. An alarm you have to keep checking isn't much of an alarm.
+
+That shaped the project in two steps:
+
+1. **Now:** the script watches itself too, and warns my phone if it stops working.
+2. **Next:** a Chromium extension that opens the page on schedule, so there is no tab to remember.
+
 ## How it works
 
 ```
