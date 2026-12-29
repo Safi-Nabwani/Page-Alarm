@@ -29,7 +29,7 @@ Lecture ends   -> window closes, unless you're using it
 1. Clone this repo.
 2. Open your browser's extensions page, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder.
 3. Click the Page Alarm icon and add your quiz page and watch hours.
-4. Subscribe to the topic it shows in the [ntfy](https://ntfy.sh) app.
+4. Subscribe to the topic it shows in the [ntfy](https://ntfy.sh) app. On Android, turn on **Instant delivery** for it.
 5. Click **Test Everything**.
 
 Keep the browser open and the laptop awake during lectures.
