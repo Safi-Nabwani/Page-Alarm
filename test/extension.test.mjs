@@ -82,6 +82,20 @@ test('extension', { timeout: 240_000 }, async t => {
     await eventually(async () => { const s = await settings(); return s.url === 'https://pe.app/lecturer' && s.topic === TOPIC; }, 'saved');
   });
 
+  await t.test('watch hours use 24-hour time', async () => {
+    await popup.click('#add');
+    const [start, end] = [popup.locator('.row input').nth(0), popup.locator('.row input').nth(1)];
+    await end.fill('4:30 PM');
+    await end.press('Tab');
+    assert.match(await popup.textContent('#lectures-error'), /24-hour/);
+    await end.fill('1830');
+    await end.press('Tab');
+    await start.fill('16:30');
+    await start.press('Tab');
+    assert.equal(await end.inputValue(), '18:30');
+    await eventually(async () => { const [l] = (await settings()).lectures; return l.start === '16:30' && l.end === '18:30'; }, 'hours saved');
+  });
+
   await t.test('opens a minimized window and arms', async () => {
     await setLectures([0, 1, 2, 3, 4, 5, 6].map(day => ({ day, start: '00:00', end: '23:59' })));
     await eventually(() => count('Quiz Alert Armed') === 1, 'armed alert');

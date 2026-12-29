@@ -1,4 +1,4 @@
-import { DAYS, pollUrl, validTopic, validLecture, nextLecture } from './core.js';
+import { DAYS, parseTime, pollUrl, validTopic, validLecture, nextLecture } from './core.js';
 
 const $ = id => document.getElementById(id);
 let settings, state;
@@ -30,11 +30,16 @@ function drawLectures(rows) {
     const day = document.createElement('select');
     day.setAttribute('aria-label', 'Day');
     day.append(...DAYS.map((name, n) => new Option(name, n, false, n === l.day)));
-    const time = (value, label) => Object.assign(document.createElement('input'), { type: 'time', value, ariaLabel: label });
+    // Plain text, because the browser's own time field shows AM/PM in some languages
+    const time = (value, label) => Object.assign(document.createElement('input'),
+      { type: 'text', value, ariaLabel: label + ', 24-hour time', placeholder: '16:30' });
     const start = time(l.start, 'From'), end = time(l.end, 'Until');
     const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '×', ariaLabel: 'Remove' });
     row.append(day, start, end, remove);
-    row.onchange = saveLectures;
+    row.onchange = e => {
+      if (e.target !== day) e.target.value = parseTime(e.target.value) ?? e.target.value;
+      saveLectures();
+    };
     remove.onclick = () => { drawLectures(readRows().filter((_, n) => n !== i)); saveLectures(); };
     return row;
   }));
@@ -45,7 +50,9 @@ const readRows = () => [...$('lectures').children].map(row => {
 });
 function saveLectures() {
   const rows = readRows(), good = rows.every(validLecture);
-  $('lectures-error').textContent = good ? '' : 'Not saved: the end must be after the start.';
+  const readable = rows.every(l => parseTime(l.start) && parseTime(l.end));
+  $('lectures-error').textContent = good ? '' : readable
+    ? 'Not saved: the end must be after the start.' : 'Not saved: use 24-hour times like 16:30.';
   if (good) save({ lectures: rows });
 }
 

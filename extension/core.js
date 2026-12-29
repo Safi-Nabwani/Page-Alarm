@@ -31,9 +31,15 @@ export function randomTopic() {
   return 'poll-' + [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// "16:30", "1630", "930" or "16" -> "16:30" style 24-hour time, or null
+export function parseTime(input) {
+  const [, h, m = '0'] = input.trim().match(/^(\d{1,2})(?::?(\d{2}))?$/) || [];
+  if (h === undefined || h > 23 || m > 59) return null;
+  return h.padStart(2, '0') + ':' + m.padStart(2, '0');
+}
 const minutes = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
 export const validLecture = l => l.day >= 0 && l.day <= 6 &&
-  /^\d\d:\d\d$/.test(l.start) && /^\d\d:\d\d$/.test(l.end) && minutes(l.start) < minutes(l.end);
+  parseTime(l.start) === l.start && parseTime(l.end) === l.end && minutes(l.start) < minutes(l.end);
 
 // A key naming the lecture happening now, or null. Overlapping rows count as one.
 export function currentLecture(lectures, now) {

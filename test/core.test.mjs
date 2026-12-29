@@ -1,7 +1,7 @@
 // The extension's decisions, tested without a browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { currentLecture, nextLecture, pollUrl, freshWatch, step } from '../extension/core.js';
+import { currentLecture, nextLecture, parseTime, pollUrl, freshWatch, step } from '../extension/core.js';
 
 const lectures = [
   { day: 3, start: '09:20', end: '11:40' },
@@ -32,6 +32,12 @@ test('watches only during lecture hours', () => {
 test('finds the next lecture', () => {
   assert.equal(nextLecture(lectures, at(6, 12, 0)).day, 4);
   assert.equal(nextLecture(lectures, at(7, 12, 0)).day, 3);
+});
+
+test('reads 24-hour times', () => {
+  for (const [typed, time] of [['16:30', '16:30'], ['1630', '16:30'], ['930', '09:30'], ['9:05', '09:05'], ['16', '16:00'], ['00:00', '00:00']])
+    assert.equal(parseTime(typed), time, typed);
+  for (const bad of ['', '24:00', '16:60', '4:30 PM', 'abc', '16:3']) assert.equal(parseTime(bad), null, bad);
 });
 
 test('accepts only presenter pages', () => {
